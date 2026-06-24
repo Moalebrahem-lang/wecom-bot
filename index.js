@@ -45,7 +45,12 @@ async function generateReply(userMessage) {
   return res.data.content[0].text;
 }
 app.get('/webhook', function(req, res) {
-  res.send(req.query.echostr);
+  var echostr = req.query.echostr;
+  if (echostr) {
+    res.send(echostr);
+  } else {
+    res.send('ok');
+  }
 });
 app.post('/webhook', async function(req, res) {
   res.send('success');
